@@ -398,7 +398,9 @@ export class Game {
       return;
     }
     if (this.state === 'escaped' || this.state === 'caught') {
-      this.hud.drawHud(ctx, this.hudState());
+      // No HUD on end screens: the end panel already shows score /
+      // distance / corn / lives — drawing the HUD too duplicates them
+      // under the dim overlay.
       this.hud.drawEnd(ctx, {
         escaped: this.state === 'escaped',
         score: this.score,
